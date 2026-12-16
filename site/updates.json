@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "sync": true,
+  "extensions": [
+    {
+      "deploy": "solidres",
+      "index": 0,
+      "source": {
+        "type": "manifest",
+        "version": "4.10.0",
+        "element": "pkg_solidres"
+      }
+    }
+  ]
+}

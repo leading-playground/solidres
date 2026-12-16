@@ -51,11 +51,11 @@
     ],
     "extensions": [
       {
-        "url": "https://www.solidres.com/download/show-all-downloads/solidres/solidres-4-10-0/solidres_core_installer_v4-10-0?format=raw",
+        "url": "https://raw.githubusercontent.com/leading-playground/solidres/c939d4550acb0e9a79365af9ef74e5103ea23c0b/site/packages/7dc4e34f80fba66eae650529650cf20f7c215dc6c679c204e2cbc736057188c2.zip",
         "sha256": "7dc4e34f80fba66eae650529650cf20f7c215dc6c679c204e2cbc736057188c2"
       },
       {
-        "url": "https://raw.githubusercontent.com/leading-playground/solidres/main/site/installer/staylab-1.1.0.zip",
+        "url": "https://raw.githubusercontent.com/leading-playground/solidres/241462fd70ecd3c8d251d7725721a9ea57acb262/site/installer/staylab-1.1.0.zip",
         "sha256": "ecbcbc019bf0f20b26252ab8d8f14ed96a23b6d9973456a853c537c5949f6414"
       }
     ]
