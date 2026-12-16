@@ -1,0 +1,20 @@
+name: Request verified engine build
+on:
+  push:
+    branches: ['preview/verified-fork-maintenance']
+    paths: ['.github/workflows/request-engine-build.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'leading-playground/solidres' && github.event.before == '323488ab669fefc8f3d980d3f39dc5db743a4c25' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Request the existing Pages workflow on the synced commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/leading-playground/solidres/git/ref/heads/main --jq .object.sha)" = "f9e94f86b1bb2ddd446db5cc97643dc05e3f767b"
+          gh workflow run fork-pages.yml --repo leading-playground/solidres --ref main
