@@ -43,6 +43,46 @@ final class Files_StayLabInstallerScript
             throw new RuntimeException('Check the property IDs in the Stay Lab menu configuration.');
         }
 
+        // Use Solidres's gallery and the ordinary Cassiopeia menu on the public site.
+        $db->setQuery("UPDATE #__extensions SET enabled = 1 WHERE type = 'plugin' AND folder = 'solidres' AND element = 'simple_gallery'")->execute();
+        $db->setQuery("UPDATE #__modules SET position = 'menu', showtitle = 0 WHERE client_id = 0 AND module = 'mod_menu' AND position = 'sidebar-right'")->execute();
+        $db->setQuery("UPDATE #__modules SET published = 0 WHERE client_id = 0 AND ((module = 'mod_login' AND position = 'sidebar-right') OR module = 'mod_breadcrumbs')")->execute();
+
+        $this->addPhotos($db, '#__sr_reservation_assets', 'p', 'id IN (1, 3, 5)');
+        $this->addPhotos($db, '#__sr_room_types', 'r', 'reservation_asset_id IN (1, 3, 5)');
+
+        $css = JPATH_ROOT . '/media/templates/site/cassiopeia/css/user.css';
+        if (is_file($css) || !copy(__DIR__ . '/user.css', $css)) {
+            throw new RuntimeException('Stay Lab requires a fresh Cassiopeia template with no user.css.');
+        }
+
         return true;
+    }
+
+    private function addPhotos(DatabaseInterface $db, string $table, string $type, string $filter): void
+    {
+        $records = $db->setQuery("SELECT id, alias FROM $table WHERE $filter")->loadObjectList();
+        foreach ($records as $record) {
+            $alias = $record->alias;
+            if (!preg_match('/^[a-z0-9-]+$/D', $alias) || !is_file(__DIR__ . "/photos/$alias.webp")) {
+                throw new RuntimeException('Check the Stay Lab photo for ' . $alias);
+            }
+
+            $folder = JPATH_ROOT . "/images/bookingengine/$type/" . (int) $record->id;
+            if (!is_dir("$folder/thumbs") && !mkdir("$folder/thumbs", 0755, true)) {
+                throw new RuntimeException('Cannot prepare the sample gallery for ' . $alias);
+            }
+
+            // Use one optimized WebP at Solidres's standard display paths, without requiring GD.
+            $paths = ['stay.webp', 'thumbs/stay_75x75.webp', 'thumbs/stay_300x250.webp',
+                'thumbs/stay_310x250.webp', 'thumbs/stay_875x350.webp'];
+            foreach ($paths as $path) {
+                if (!copy(__DIR__ . "/photos/$alias.webp", "$folder/$path")) {
+                    throw new RuntimeException('Could not copy the sample photo for ' . $alias);
+                }
+            }
+            $row = (object) ['id' => (int) $record->id, 'images' => '["stay.webp"]'];
+            $db->updateObject($table, $row, 'id');
+        }
     }
 }

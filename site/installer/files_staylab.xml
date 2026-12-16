@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="file" method="upgrade">
   <name>Stay Lab sample properties</name>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
   <description>Run the Solidres sample importer in a clean Playground deployment.</description>
   <scriptfile>script.php</scriptfile>
   <fileset/>

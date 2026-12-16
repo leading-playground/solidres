@@ -1,0 +1,227 @@
+/* Stay Lab | Cassiopeia and Solidres Core on a fresh Joomla installation */
+body.site {
+    --stay-ink: #103f40;
+    --stay-sea: #006761;
+    --stay-gold: #f9c269;
+    --stay-paper: #f7f6ef;
+    --cassiopeia-color-primary: var(--stay-ink);
+    --cassiopeia-color-link: var(--stay-sea);
+    --cassiopeia-color-hover: #094f49;
+    background: var(--stay-paper);
+    color: #233f42;
+}
+.site .container-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1.5rem;
+    padding: 1.15rem max(4%, (100% - 72rem) / 2);
+    background: white;
+    box-shadow: 0 1px 0 #103f4014;
+}
+.site .container-header .grid-child,
+.site .container-header .navbar-brand {
+    width: auto;
+    padding: 0;
+    margin: 0;
+}
+.site .container-header .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    color: var(--stay-ink);
+    font: bold 2rem/1 Georgia, serif;
+    letter-spacing: -.065em;
+    text-decoration: none;
+}
+.site .brand-logo::before {
+    content: "";
+    width: 1.12em;
+    height: 1em;
+    background:
+        linear-gradient(transparent 61%, white 61% 68%, var(--stay-sea) 68% 76%, white 76% 83%, var(--stay-sea) 83% 91%, white 91%),
+        radial-gradient(circle at 50% 60%, #e89831 50%, transparent 52%);
+    border-radius: 50%;
+}
+.site .container-header .site-description {
+    margin-top: .3rem;
+    color: #536866;
+    font-size: .69rem;
+    font-weight: 600;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+}
+.site .container-header .mod-menu {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: .25rem;
+    color: var(--stay-ink);
+}
+.site .container-header .mod-menu > li {
+    margin: 0;
+    padding: 0;
+}
+.site .container-header .mod-menu > li > a {
+    display: block;
+    padding: .65rem 1rem;
+    border-radius: 2rem;
+    color: var(--stay-ink);
+    font-size: .93rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.site .container-header .mod-menu > li > a:hover { background: #eef3f0; }
+.site .container-header .mod-menu > li.active > a {
+    color: white;
+    background: var(--stay-ink);
+}
+.site .container-header .mod-menu > li::after { display: none; }
+.site .site-grid {
+    display: block;
+    width: min(92%, 72rem);
+    margin: 0 auto;
+}
+.site .container-component { margin-block: 1.65rem; }
+
+/* Form and tabs retain their full width. The first photo and facts form one header. */
+#solidres .reservation_asset_item:has(.main-photo) {
+    --inset: clamp(1.5rem, 3.2vw, 3rem);
+    display: grid;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+}
+#solidres .reservation_asset_item > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+#solidres .reservation_asset_item::after { display: none; }
+#solidres .reservation_asset_item:has(.main-photo) > .row:has(h1),
+#solidres .reservation_asset_item:has(.main-photo) > div:has(> .address_1) {
+    grid-column: 1;
+    margin: 0 !important;
+    padding: var(--inset);
+    color: white;
+    background: var(--stay-ink);
+}
+#solidres .reservation_asset_item:has(.main-photo) > .row:has(h1) {
+    grid-row: 1;
+    align-content: end;
+    border-radius: 1.25rem 0 0;
+    padding-bottom: .8rem;
+}
+#solidres .reservation_asset_item > .row:has(h1) > div { width: 100%; padding: 0; }
+#solidres .reservation_asset_item h1 {
+    display: flex;
+    flex-direction: column-reverse;
+    margin: 0;
+    color: inherit;
+    font: 400 clamp(2.45rem, 4vw, 3.9rem)/1.02 Georgia, serif;
+    letter-spacing: -.045em;
+}
+#solidres h1 .rating-wrapper {
+    display: block;
+    margin: 0 0 .8rem;
+    font-size: 1rem;
+    line-height: 1;
+    letter-spacing: .1em;
+}
+#solidres h1 .rating { color: var(--stay-gold); font-size: .95rem; }
+#solidres .reservation_asset_item:has(.main-photo) > div:has(> .address_1) {
+    grid-row: 2;
+    padding-top: 0;
+    border-radius: 0 0 0 1.25rem;
+}
+#solidres .reservation_asset_subinfo {
+    color: #e3efea;
+    font-size: .94rem;
+    font-style: normal;
+    line-height: 1.65;
+}
+#solidres .reservation_asset_subinfo a { color: white; text-underline-offset: .2em; }
+#solidres .reservation_asset_subinfo .show_map { color: var(--stay-gold); }
+#solidres .social_network { margin: .9rem 0 0; }
+#solidres .social_network a { margin-right: .45rem; }
+#solidres .reservation_asset_item > div:has(> .sr-gallery-container .main-photo) {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    position: relative;
+    overflow: hidden;
+    margin: 0 !important;
+    border-radius: 0 1.25rem 1.25rem 0;
+}
+#solidres .sr-gallery-container:has(.main-photo) {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+}
+#solidres .main-photo,
+#solidres .main-photo a,
+#solidres .main-photo img {
+    display: block;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0;
+}
+#solidres .other-photos:not(:has(a)) { display: none; }
+#solidres #asset-info {
+    margin-top: 1.35rem;
+    background: white;
+    border: 1px solid #dfe7e3;
+    border-radius: 1rem;
+    line-height: 1.65;
+}
+#solidres #asset-info [role="tab"][aria-selected="true"] {
+    color: var(--stay-sea);
+    border-color: var(--stay-sea);
+    font-weight: 650;
+}
+#solidres .room_type_row {
+    padding: 1.35rem !important;
+    margin: 1rem 0;
+    border: 1px solid #dfe7e3;
+    border-radius: 1rem;
+    background: white;
+}
+#solidres .roomtype_name {
+    color: var(--stay-ink);
+    font: 400 1.8rem/1.25 Georgia, serif;
+    letter-spacing: -.03em;
+}
+#solidres .roomtype_name .badge {
+    vertical-align: middle;
+    background: var(--stay-ink) !important;
+    font: 600 1rem/1 system-ui, sans-serif;
+}
+#solidres .sr-carousel img {
+    width: 100%;
+    border-radius: .75rem;
+}
+#solidres .btn-primary {
+    --btn-bg: var(--stay-sea);
+    --btn-border-color: var(--stay-sea);
+    --btn-hover-bg: var(--stay-ink);
+    --btn-hover-border-color: var(--stay-ink);
+}
+@media (max-width: 820px) {
+    .site .container-header { padding-block: .8rem; }
+    .site .container-header .mod-menu > li > a { padding: .4rem .6rem; font-size: .85rem; }
+    .site .container-component { margin-block: 1rem; }
+    #solidres .reservation_asset_item:has(.main-photo) { grid-template-columns: 100%; }
+    #solidres .reservation_asset_item > div:has(> .sr-gallery-container .main-photo) {
+        grid-column: 1;
+        grid-row: 1;
+        height: clamp(11rem, 52vw, 17rem);
+        border-radius: 1.25rem 1.25rem 0 0;
+    }
+    #solidres .reservation_asset_item:has(.main-photo) > .row:has(h1) {
+        grid-row: 2;
+        border-radius: 0;
+    }
+    #solidres .reservation_asset_item:has(.main-photo) > div:has(> .address_1) {
+        grid-row: 3;
+        border-radius: 0 0 1.25rem 1.25rem;
+    }
+}

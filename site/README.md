@@ -10,6 +10,8 @@ Stay Lab is an independent hotel booking demo. Everything runs in your browser. 
 
 The [deployment recipe](deploys/solidres.json) installs [Solidres Core 4.10.0](https://www.solidres.com/download/show-all-downloads/solidres/solidres-4-10-0) and a [small installer](installer/script.php). The installer calls Solidres’s own sample importer during a fresh CLI build. The supplied data includes 20 properties, 55 room types, rates and reservations. Sample dates are relative to the build date.
 
+The installer adds a [local photo](installer/README.md) for each featured property and its rooms, enables Simple Gallery, moves the menu to the header and unpublishes the sample sidebar login and breadcrumbs. [Cassiopeia CSS](installer/user.css) styles the public site.
+
 The recipe opens Solidres administration and sets the public home page separately. The [site profile](playground.json) skips the countdown and puts the confirmed reset button beside Admin. The [theme](theme.css) displays Joomla’s animated logo during startup. The header icon comes from the Solidres Core package.
 
 To rebuild the sample installer, run `bash site/installer/build.sh` with Info-ZIP installed. Update its ZIP URL and SHA-256 together in the recipe. Keep the installer after Solidres Core and verify the three menu destinations whenever you update the sample data.
