@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "default": "solidres",
+  "deploys": [
+    {
+      "id": "solidres",
+      "title": "Solidres Core",
+      "file": "./solidres.json",
+      "joomla": [
+        "6"
+      ]
+    }
+  ]
+}

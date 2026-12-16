@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "solidres",
+  "title": "Solidres Core",
+  "joomla": [
+    "6"
+  ],
+  "prebuild": true,
+  "configuration": {
+    "siteName": "Stay Lab",
+    "initialPath": "/administrator/index.php?option=com_solidres&view=reservationassets",
+    "template": {
+      "element": "cassiopeia",
+      "params": {
+        "siteTitle": "Stay Lab",
+        "siteDescription": "Explore sample stays with Solidres"
+      }
+    },
+    "menus": [
+      {
+        "key": "miami",
+        "title": "Sunflower Beach Resort",
+        "alias": "home",
+        "component": "com_solidres",
+        "view": "reservationasset",
+        "query": {
+          "id": 1
+        },
+        "home": true
+      },
+      {
+        "key": "london",
+        "title": "Chestnut Boutique Hotel",
+        "alias": "london",
+        "component": "com_solidres",
+        "view": "reservationasset",
+        "query": {
+          "id": 3
+        }
+      },
+      {
+        "key": "iceland",
+        "title": "Aurora Lodge",
+        "alias": "iceland",
+        "component": "com_solidres",
+        "view": "reservationasset",
+        "query": {
+          "id": 5
+        }
+      }
+    ],
+    "extensions": [
+      {
+        "url": "https://www.solidres.com/download/show-all-downloads/solidres/solidres-4-10-0/solidres_core_installer_v4-10-0?format=raw",
+        "sha256": "7dc4e34f80fba66eae650529650cf20f7c215dc6c679c204e2cbc736057188c2"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/leading-playground/solidres/main/site/installer/staylab-1.0.0.zip",
+        "sha256": "04fd1597fdf10d082ec406561448150abee0f093b6e035198efa67257a4f5623"
+      }
+    ]
+  }
+}

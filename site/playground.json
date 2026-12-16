@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "brand": {
+    "name": "Stay Lab",
+    "title": "Stay Lab (Solidres hotel demo)",
+    "productLabel": "STAY LAB",
+    "footer": {
+      "company": "Stay Lab",
+      "credit": "Independent Solidres demo",
+      "url": "https://github.com/leading-playground/solidres/tree/main/site#readme"
+    },
+    "description": "Explore hotel properties, rooms and reservations with Solidres Core.",
+    "logo": "assets/logo.png",
+    "favicon": "assets/logo.png",
+    "colors": {
+      "dark": {
+        "header-start": "#092B40",
+        "header-end": "#155164",
+        "focus": "#8BF7ED"
+      },
+      "light": {
+        "header-start": "#E9F8F9",
+        "header-end": "#FFF4DC",
+        "focus": "#134C61"
+      }
+    }
+  },
+  "features": {
+    "launchMedia": false,
+    "deployments": false,
+    "editor": false,
+    "database": false,
+    "settings": false,
+    "repositoryLinks": false,
+    "guides": false,
+    "backups": false,
+    "upload": false,
+    "download": false,
+    "credentials": false,
+    "share": false,
+    "mail": false,
+    "phpVersion": false,
+    "joomlaVersion": false,
+    "phpSettings": false
+  },
+  "defaults": {
+    "phpVersion": "8.4",
+    "immediate": true,
+    "toolbarReset": true
+  }
+}
