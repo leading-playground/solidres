@@ -1,0 +1,12 @@
+{
+  "placement": "both",
+  "extensions": [
+    {
+      "deploy": "solidres",
+      "index": 0,
+      "name": "Solidres Core",
+      "url": "https://www.solidres.com/download/show-all-downloads/solidres/solidres-4-10-0/solidres_core_installer_v4-10-0?format=raw",
+      "sha256": "7dc4e34f80fba66eae650529650cf20f7c215dc6c679c204e2cbc736057188c2"
+    }
+  ]
+}
